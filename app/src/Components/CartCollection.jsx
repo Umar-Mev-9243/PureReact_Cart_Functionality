@@ -68,7 +68,11 @@ export default function AlignItemsList() {
 
     }
 
-    if(deletepopup) return <DeletePopup id={id} setdeletepopup={setdeletepopup}/>
+    const TotalPrice = Addtocart.reduce((acc, item) => {
+        return acc + item.price * item.quantity;
+    }, 0);
+
+    if (deletepopup) return <DeletePopup id={id} setdeletepopup={setdeletepopup} />
 
     if (Addtocart.length === 0) {
         return (
@@ -84,8 +88,9 @@ export default function AlignItemsList() {
             <>
                 {Addtocart.map((item) => {
                     return (
+
                         <List sx={{
-                             width: '100%', maxWidth: { xs: "100%", sm: 360 }, bgcolor: 'background.paper'
+                            width: '100%', maxWidth: { xs: "100%", sm: 360 }, bgcolor: 'background.paper'
                         }} key={item.id}>
                             <ListItem alignItems="flex-start">
                                 <ListItemAvatar>
@@ -159,10 +164,6 @@ export default function AlignItemsList() {
 
                                     </Box>
 
-                                    <Typography variant="body2">
-                                        Total Price: ${(item.price * item.quantity).toFixed(2)}
-                                    </Typography>
-
                                 </Box>
                                 <Box
                                     sx={{
@@ -198,6 +199,23 @@ export default function AlignItemsList() {
                         </List>
                     )
                 })}
+
+                <Box
+                    sx={{
+                        position: "fixed",
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        bgcolor: "#212121",
+                        color: "white",
+                        p: 2,
+                        fontWeight: "bold",
+                        fontFamily: '"Inter", sans-serif',
+                        zIndex: 1000,
+                    }}
+                >
+                    Grand Total Price: ${(TotalPrice).toFixed(2)}
+                </Box>
             </>
         );
 

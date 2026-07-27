@@ -14,7 +14,6 @@ export default function ProductCard() {
 
     const { products, setAddtocart, Addtocart, setpopup, popup, setAddedSuccessPopup, AddedSuccessPopup} = useMyContext()
     const newproduct = products.map(product => ({...product, quantity: 1, totalprice: product.price}))
-    console.log(Addtocart);
     
     const Addtocarthandler = (item) => {
         const exist = Addtocart.some(presentitem => presentitem.id === item.id);
